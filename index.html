@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit RH — Organigramme & Entretiens Professionnels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0C0F14;--ink2:#1C2331;--ivory:#F7F4EE;--ivory2:#EDE9DF;--vermeil:#B8341B;--gold:#C4973A;--gold2:#D4A84A;--sage:#2D5016;--steel:#3A4A5C;--mist:#7A8796;--rule:rgba(12,15,20,.12);--rule-d:rgba(247,244,238,.1);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Spectral',Georgia,serif;background:var(--ivory);color:var(--ink);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.35}
+
+@keyframes riseUp{from{opacity:0;transform:translateY(48px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideR{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:translateX(0)}}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.up{opacity:1;transform:translateY(0)}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:100;background:var(--ink);padding:0 64px;display:flex;align-items:center;justify-content:space-between;height:52px;border-bottom:1px solid rgba(196,151,58,.2)}
+.topbar-logo{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.5px}
+.topbar-nav{display:flex;gap:32px;list-style:none}
+.topbar-nav a{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(247,244,238,.4);text-decoration:none;transition:color .2s}
+.topbar-nav a:hover{color:var(--ivory)}
+.topbar-cta{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--vermeil);color:var(--ivory);padding:8px 20px;text-decoration:none;transition:background .2s}
+.topbar-cta:hover{background:#9E2B14}
+
+/* HERO */
+.hero{background:var(--ink);min-height:100vh;position:relative;overflow:hidden;display:grid;grid-template-rows:1fr auto}
+.hero-lines{position:absolute;inset:0;pointer-events:none}
+.hero-lines::before,.hero-lines::after{content:'';position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,rgba(196,151,58,.12) 30%,rgba(196,151,58,.12) 70%,transparent)}
+.hero-lines::before{left:calc(64px + 340px)}
+.hero-lines::after{right:calc(64px + 280px)}
+.hero-body{padding:100px 64px 80px;display:grid;grid-template-columns:1fr 460px;gap:80px;align-items:center;position:relative;z-index:2}
+.hero-eyebrow{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:28px;animation:slideR .9s cubic-bezier(.22,1,.36,1) .1s both}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold);flex-shrink:0}
+h1.hero-title{font-family:'Playfair Display',serif;font-size:clamp(44px,5.5vw,74px);font-weight:900;line-height:1.02;color:var(--ivory);margin-bottom:32px;animation:riseUp .9s cubic-bezier(.22,1,.36,1) .2s both}
+h1.hero-title em{font-style:italic;color:var(--gold);display:block}
+.hero-lead{font-family:'Spectral',serif;font-size:19px;font-weight:300;line-height:1.75;color:rgba(247,244,238,.6);max-width:500px;margin-bottom:48px;animation:riseUp .9s cubic-bezier(.22,1,.36,1) .35s both}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;animation:riseUp .9s cubic-bezier(.22,1,.36,1) .5s both}
+.btn-primary{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--vermeil);color:var(--ivory);padding:16px 36px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all .25s}
+.btn-primary:hover{background:#9E2B14;transform:translateY(-2px);box-shadow:0 12px 36px rgba(184,52,27,.35)}
+.btn-outline{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;background:transparent;color:rgba(247,244,238,.5);border:1px solid rgba(247,244,238,.2);padding:16px 28px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-outline:hover{color:var(--ivory);border-color:rgba(247,244,238,.5)}
+.hero-metrics{padding-top:36px;margin-top:36px;border-top:1px solid rgba(247,244,238,.08);display:flex;gap:48px;animation:riseUp .9s cubic-bezier(.22,1,.36,1) .65s both}
+.hero-metric-n{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--gold);line-height:1}
+.hero-metric-l{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:rgba(247,244,238,.3);margin-top:6px}
+.hero-dash{animation:riseUp .9s cubic-bezier(.22,1,.36,1) .4s both}
+.dash-window{background:rgba(247,244,238,.04);border:1px solid rgba(247,244,238,.1);overflow:hidden}
+.dash-titlebar{background:rgba(247,244,238,.06);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(247,244,238,.06)}
+.dash-dot{width:8px;height:8px;border-radius:50%}
+.dash-filename{font-family:'Syne',sans-serif;font-size:10px;font-weight:600;letter-spacing:.8px;color:rgba(247,244,238,.25);margin-left:6px}
+.dash-tabs{display:flex;border-bottom:1px solid rgba(247,244,238,.06)}
+.dash-tab{font-family:'Syne',sans-serif;font-size:9px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:8px 14px;color:rgba(247,244,238,.25)}
+.dash-tab.on{color:var(--gold);border-bottom:2px solid var(--gold);background:rgba(196,151,58,.05)}
+.dash-kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(247,244,238,.06);margin:16px}
+.dash-kpi{background:var(--ink);padding:16px}
+.dash-kpi-n{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;line-height:1}
+.dash-kpi-l{font-family:'Syne',sans-serif;font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(247,244,238,.3);margin-top:4px}
+.dash-rows{padding:0 16px 4px}
+.dash-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(247,244,238,.05)}
+.dash-row:last-child{border:none}
+.dash-row-name{font-family:'Spectral',serif;font-size:12px;color:rgba(247,244,238,.65);flex:1}
+.dash-pill{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.5px;padding:3px 8px}
+.pill-g{background:rgba(45,80,22,.4);color:#7BC67A}
+.pill-r{background:rgba(184,52,27,.3);color:#F08070}
+.pill-o{background:rgba(196,151,58,.2);color:#D4A84A}
+.dash-alert{margin:16px;padding:12px 14px;background:rgba(184,52,27,.12);border-left:3px solid var(--vermeil)}
+.dash-alert-t{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--vermeil);margin-bottom:4px}
+.dash-alert-v{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ivory)}
+.dash-alert-s{font-family:'Spectral',serif;font-size:11px;color:rgba(247,244,238,.4)}
+.hero-band{padding:20px 64px;border-top:1px solid rgba(247,244,238,.06);display:flex;align-items:center;gap:56px;position:relative;z-index:2}
+.hero-band-label{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(247,244,238,.2);flex-shrink:0}
+.hero-band-items{display:flex;gap:40px;flex-wrap:wrap}
+.hero-band-item{font-family:'Syne',sans-serif;font-size:11px;font-weight:600;letter-spacing:.8px;color:rgba(247,244,238,.3);text-transform:uppercase}
+
+/* SECTION */
+.s-pad{padding:96px 64px}
+.s-label{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--vermeil);display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.s-label::before{content:'';width:24px;height:1px;background:var(--vermeil);flex-shrink:0}
+h2.s-title{font-family:'Playfair Display',serif;font-size:clamp(34px,4vw,52px);font-weight:900;line-height:1.05;color:var(--ink);margin-bottom:20px}
+h2.s-title em{font-style:italic;color:var(--vermeil)}
+.s-body{font-family:'Spectral',serif;font-size:17px;font-weight:300;line-height:1.8;color:var(--steel);max-width:520px}
+
+/* PROBLÈMES */
+.problems-section{background:var(--ink)}
+.problems-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:72px}
+.problems-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(247,244,238,.07)}
+.problem-card{padding:40px 36px;border-right:1px solid rgba(247,244,238,.07);position:relative;overflow:hidden;transition:background .3s}
+.problem-card:last-child{border-right:none}
+.problem-card:hover{background:rgba(247,244,238,.025)}
+.problem-num{font-family:'Playfair Display',serif;font-size:100px;font-weight:900;color:rgba(247,244,238,.04);position:absolute;top:-20px;right:12px;line-height:1;pointer-events:none;transition:color .3s}
+.problem-card:hover .problem-num{color:rgba(196,151,58,.07)}
+.problem-bar{width:32px;height:3px;background:var(--vermeil);margin-bottom:24px}
+.problem-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ivory);line-height:1.2;margin-bottom:14px}
+.problem-desc{font-family:'Spectral',serif;font-size:14px;font-weight:300;line-height:1.75;color:rgba(247,244,238,.42)}
+
+/* SOLUTION */
+.solution-section{background:var(--ivory2)}
+.solution-layout{display:grid;grid-template-columns:1fr 520px;gap:96px;align-items:start}
+.sol-feature{display:grid;grid-template-columns:40px 1fr;gap:20px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.sol-feature:first-child{border-top:1px solid var(--rule)}
+.sol-num{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--mist);padding-top:3px}
+.sol-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;letter-spacing:.3px;color:var(--ink);margin-bottom:6px}
+.sol-desc{font-family:'Spectral',serif;font-size:14px;font-weight:300;line-height:1.7;color:var(--steel)}
+.xl-shell{background:white;border:1px solid rgba(12,15,20,.1);box-shadow:0 2px 8px rgba(12,15,20,.06),0 32px 80px rgba(12,15,20,.12)}
+.xl-chrome{background:#F3F1EE;padding:0 12px;display:flex;gap:2px;border-bottom:1px solid rgba(12,15,20,.08)}
+.xl-tab{font-family:'Syne',sans-serif;font-size:9px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:8px 12px;color:var(--mist)}
+.xl-tab.on{background:white;color:var(--ink);border-top:2px solid var(--ink2)}
+.xl-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(12,15,20,.06);border-bottom:1px solid rgba(12,15,20,.06)}
+.xl-kpi-box{background:white;padding:14px 16px;text-align:center}
+.xl-kpi-n{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1}
+.xl-kpi-l{font-family:'Syne',sans-serif;font-size:8px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--mist);margin-top:3px}
+.xl-head{background:var(--ink2);display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr 1fr;padding:8px 14px;gap:8px}
+.xl-hc{font-family:'Syne',sans-serif;font-size:8px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(247,244,238,.45)}
+.xl-r{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr 1fr;padding:7px 14px;gap:8px;border-bottom:1px solid rgba(12,15,20,.04)}
+.xl-r:nth-child(odd){background:#FAFAF8}
+.xl-c{font-family:'Spectral',serif;font-size:11px;color:var(--ink)}
+.xl-c.dim{color:var(--mist)}
+.xl-badge{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:.3px;padding:2px 7px;display:inline-block}
+.xb-g{background:#EAF4E6;color:#2D6B1A}
+.xb-r{background:#FDE9E6;color:#B8341B}
+.xb-o{background:#FDF3E3;color:#A0721A}
+
+/* CONTENU */
+.content-section{background:var(--ivory)}
+.content-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:64px}
+.kit-items{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kit-item{background:var(--ivory);padding:40px 36px;position:relative;transition:background .25s}
+.kit-item:hover{background:white}
+.kit-item-tag{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--vermeil);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.kit-item-tag::before{content:'';width:16px;height:1px;background:var(--vermeil);flex-shrink:0}
+.kit-item-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:12px;line-height:1.2}
+.kit-item-desc{font-family:'Spectral',serif;font-size:14px;font-weight:300;line-height:1.75;color:var(--steel);margin-bottom:24px}
+.kit-pills{display:flex;flex-wrap:wrap;gap:6px}
+.kit-pill{font-family:'Syne',sans-serif;font-size:9px;font-weight:600;letter-spacing:.5px;padding:4px 10px;border:1px solid var(--rule);color:var(--mist);text-transform:uppercase}
+
+/* LÉGAL */
+.legal-section{background:var(--ink)}
+.legal-split{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:start;margin-top:56px}
+.legal-numbers{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(247,244,238,.07)}
+.legal-num-box{background:var(--ink);padding:36px 28px}
+.legal-num-big{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;line-height:1;margin-bottom:8px}
+.legal-num-label{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(247,244,238,.35);margin-bottom:12px}
+.legal-num-desc{font-family:'Spectral',serif;font-size:13px;font-weight:300;line-height:1.7;color:rgba(247,244,238,.38)}
+.legal-calc{margin-top:36px;padding:28px;border:1px solid rgba(196,151,58,.2);background:rgba(196,151,58,.04)}
+.legal-calc-label{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.legal-calc-math{font-family:'Playfair Display',serif;font-size:15px;color:rgba(247,244,238,.65);line-height:1.85}
+.legal-calc-result{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--gold);margin-top:12px}
+
+/* TEMOIGNAGES */
+.testi-section{background:var(--ivory2)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:64px}
+.testi-card{background:var(--ivory2);padding:40px 32px}
+.testi-quote-mark{font-family:'Playfair Display',serif;font-size:72px;line-height:.7;color:rgba(196,151,58,.2);display:block;margin-bottom:20px}
+.testi-text{font-family:'Spectral',serif;font-style:italic;font-size:16px;font-weight:300;line-height:1.8;color:var(--ink);margin-bottom:32px}
+.testi-sep{width:24px;height:1px;background:var(--mist);margin-bottom:20px}
+.testi-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--ink);margin-bottom:4px}
+.testi-role{font-family:'Spectral',serif;font-size:13px;color:var(--mist)}
+
+/* PRICING */
+.pricing-section{background:var(--ivory)}
+.pricing-layout{display:grid;grid-template-columns:1fr 480px;gap:96px;align-items:start}
+.pricing-left-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,44px);font-weight:900;line-height:1.08;color:var(--ink);margin-bottom:24px}
+.pricing-left-title em{font-style:italic;color:var(--vermeil)}
+.pricing-left-body{font-family:'Spectral',serif;font-size:16px;font-weight:300;line-height:1.8;color:var(--steel);margin-bottom:40px}
+.included-list{list-style:none}
+.included-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);font-family:'Spectral',serif;font-size:15px;font-weight:300;line-height:1.5;color:var(--ink)}
+.included-item:first-child{border-top:1px solid var(--rule)}
+.included-check{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--sage);flex-shrink:0;margin-top:3px}
+.included-item strong{font-weight:500}
+.pricing-card{background:var(--ink);position:sticky;top:72px}
+.pricing-card-top{padding:44px 40px 36px;border-bottom:1px solid rgba(247,244,238,.07);position:relative;overflow:hidden}
+.pricing-card-top::before{content:'';position:absolute;bottom:-80px;right:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(196,151,58,.07) 0%,transparent 70%);pointer-events:none}
+.pricing-tag{font-family:'Syne',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.pricing-tag::before{content:'';width:16px;height:1px;background:var(--gold)}
+.pricing-price-line{font-family:'Playfair Display',serif;font-size:72px;font-weight:900;color:var(--ivory);line-height:1;display:flex;align-items:flex-start;gap:4px}
+.pricing-currency{font-size:28px;margin-top:12px;color:rgba(247,244,238,.45)}
+.pricing-period{font-family:'Spectral',serif;font-size:15px;font-weight:300;color:rgba(247,244,238,.3);margin-top:12px;align-self:flex-end}
+.pricing-sub{font-family:'Spectral',serif;font-size:13px;font-weight:300;color:rgba(247,244,238,.3);margin-top:10px}
+.pricing-card-body{padding:36px 40px}
+.pricing-feature{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(247,244,238,.05)}
+.pricing-check{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--gold);flex-shrink:0;margin-top:2px}
+.pricing-feature-text{font-family:'Spectral',serif;font-size:14px;font-weight:300;line-height:1.5;color:rgba(247,244,238,.55)}
+.pricing-feature-text strong{font-weight:500;color:var(--ivory)}
+.pricing-card-cta{padding:24px 40px 36px}
+.btn-cta{display:flex;align-items:center;justify-content:space-between;width:100%;background:var(--vermeil);color:var(--ivory);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:18px 24px;text-decoration:none;border:none;cursor:pointer;transition:background .2s}
+.btn-cta:hover{background:#9E2B14}
+.btn-cta-arrow{font-size:18px;font-weight:300;transition:transform .2s}
+.btn-cta:hover .btn-cta-arrow{transform:translateX(4px)}
+.pricing-guarantee{font-family:'Spectral',serif;font-size:12px;font-weight:300;color:rgba(247,244,238,.2);margin-top:14px;text-align:center}
+
+/* FAQ */
+.faq-section{background:var(--ivory2)}
+.faq-cols{display:grid;grid-template-columns:280px 1fr;gap:96px;margin-top:56px}
+.faq-sidebar{position:sticky;top:80px;align-self:start}
+.faq-sidebar-text{font-family:'Spectral',serif;font-size:16px;font-weight:300;line-height:1.8;color:var(--steel)}
+.faq-item{padding:28px 0;border-bottom:1px solid var(--rule)}
+.faq-item:first-child{border-top:1px solid var(--rule)}
+.faq-q{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;line-height:1.2;color:var(--ink);margin-bottom:0;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.faq-arrow{font-family:'Spectral',serif;font-size:20px;color:var(--mist);flex-shrink:0;margin-top:-2px;transition:transform .3s}
+.faq-item.open .faq-arrow{transform:rotate(45deg);color:var(--vermeil)}
+.faq-a{font-family:'Spectral',serif;font-size:15px;font-weight:300;line-height:1.8;color:var(--steel);display:none;padding-top:16px;padding-right:40px}
+.faq-item.open .faq-a{display:block}
+
+/* CTA FINAL */
+.final-section{background:var(--vermeil);text-align:center;position:relative;overflow:hidden}
+.final-section::before{content:'RH';font-family:'Playfair Display',serif;font-size:320px;font-weight:900;color:rgba(0,0,0,.06);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;line-height:1}
+.final-label{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(247,244,238,.6);margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:12px}
+.final-label::before,.final-label::after{content:'';width:24px;height:1px;background:rgba(247,244,238,.4)}
+.final-title{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,64px);font-weight:900;color:var(--ivory);line-height:1.05;margin-bottom:24px}
+.final-sub{font-family:'Spectral',serif;font-size:18px;font-weight:300;line-height:1.7;color:rgba(247,244,238,.7);max-width:480px;margin:0 auto 48px}
+.btn-final{display:inline-flex;align-items:center;gap:12px;background:var(--ivory);color:var(--vermeil);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:18px 40px;text-decoration:none;transition:all .2s}
+.btn-final:hover{background:var(--ink);color:var(--ivory)}
+
+/* FOOTER */
+footer{background:var(--ink);padding:28px 64px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(247,244,238,.06)}
+.footer-logo{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--gold)}
+.footer-copy{font-family:'Syne',sans-serif;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(247,244,238,.2)}
+
+@media(max-width:960px){
+  .topbar{padding:0 24px}.topbar-nav{display:none}
+  .hero-body{grid-template-columns:1fr;padding:72px 24px 60px}.hero-dash{display:none}
+  .hero-band{padding:20px 24px}.hero-metrics{gap:32px}
+  .s-pad{padding:64px 24px}
+  .problems-intro,.solution-layout,.content-header,.legal-split,.pricing-layout,.faq-cols{grid-template-columns:1fr;gap:48px}
+  .problems-grid,.testi-grid{grid-template-columns:1fr}
+  .kit-items{grid-template-columns:1fr}
+  .legal-numbers{grid-template-columns:1fr 1fr}
+  footer{padding:24px;flex-direction:column;gap:12px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-logo">Kit RH</div>
+  <ul class="topbar-nav">
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#contenu">Contenu</a></li>
+    <li><a href="#legal">Légal</a></li>
+    <li><a href="#pricing">Tarif</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#pricing" class="topbar-cta">97 € — Obtenir le kit</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-body">
+    <div>
+      <div class="hero-eyebrow">Kit RH · PME &amp; ETI · Livré instantanément</div>
+      <h1 class="hero-title">Votre organisation<br>enfin <em>sous contrôle.</em></h1>
+      <p class="hero-lead">Un organigramme interactif généré en 30 secondes. Un suivi EP automatisé avec alertes légales intégrées. Deux fichiers. Aucune installation. Utilisable aujourd'hui.</p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn-primary">Obtenir le kit — 97 € <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#contenu" class="btn-outline">Voir le contenu</a>
+      </div>
+      <div class="hero-metrics">
+        <div><div class="hero-metric-n">3 000€</div><div class="hero-metric-l">par salarié<br>sans bilan 6 ans</div></div>
+        <div><div class="hero-metric-n">30 s</div><div class="hero-metric-l">pour générer<br>l'organigramme</div></div>
+        <div><div class="hero-metric-n">0</div><div class="hero-metric-l">installation<br>requise</div></div>
+      </div>
+    </div>
+    <div class="hero-dash">
+      <div class="dash-window">
+        <div class="dash-titlebar">
+          <div class="dash-dot" style="background:#FF5F56"></div>
+          <div class="dash-dot" style="background:#FFBD2E"></div>
+          <div class="dash-dot" style="background:#27C93F"></div>
+          <span class="dash-filename">Kit_RH_Organigramme_EP.xlsx</span>
+        </div>
+        <div class="dash-tabs">
+          <div class="dash-tab">📖</div><div class="dash-tab">👥</div>
+          <div class="dash-tab on">📊 Suivi EP</div><div class="dash-tab">⚠️</div>
+        </div>
+        <div class="dash-kpis">
+          <div class="dash-kpi"><div class="dash-kpi-n" style="color:#E8F0FB">64</div><div class="dash-kpi-l">Salariés</div></div>
+          <div class="dash-kpi"><div class="dash-kpi-n" style="color:#7BC67A">51</div><div class="dash-kpi-l">À jour</div></div>
+          <div class="dash-kpi"><div class="dash-kpi-n" style="color:#F08070">7</div><div class="dash-kpi-l">En retard</div></div>
+          <div class="dash-kpi"><div class="dash-kpi-n" style="color:#D4A84A">6</div><div class="dash-kpi-l">Non réalisés</div></div>
+        </div>
+        <div class="dash-rows">
+          <div class="dash-row"><div class="dash-row-name">DUPONT Marie</div><div class="dash-pill pill-g">✅ À jour</div></div>
+          <div class="dash-row"><div class="dash-row-name">MARTIN Thomas</div><div class="dash-pill pill-r">🔴 En retard</div></div>
+          <div class="dash-row"><div class="dash-row-name">LEROY Sophie</div><div class="dash-pill pill-g">✅ À jour</div></div>
+          <div class="dash-row"><div class="dash-row-name">ROBERT Jean</div><div class="dash-pill pill-o">⚠️ Non réalisé</div></div>
+          <div class="dash-row"><div class="dash-row-name">SIMON Claire</div><div class="dash-pill pill-r">🔴 En retard</div></div>
+        </div>
+        <div class="dash-alert">
+          <div class="dash-alert-t">Exposition financière estimée</div>
+          <div class="dash-alert-v">39 000 €</div>
+          <div class="dash-alert-s">13 salariés sans bilan 6 ans · 3 000 €/salarié</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-band">
+    <span class="hero-band-label">Conçu pour</span>
+    <div class="hero-band-items">
+      <span class="hero-band-item">PME 20–200 salariés</span>
+      <span class="hero-band-item">ETI en structuration</span>
+      <span class="hero-band-item">RRH &amp; DRH</span>
+      <span class="hero-band-item">Consultants RH</span>
+      <span class="hero-band-item">Cabinets de conseil</span>
+    </div>
+  </div>
+</header>
+
+<section class="problems-section s-pad">
+  <div class="problems-intro">
+    <div class="reveal">
+      <div class="s-label" style="color:var(--gold)">Le constat</div>
+      <h2 class="s-title" style="color:var(--ivory)">Les trois angles morts<br><em style="color:var(--gold)">de chaque RRH de PME.</em></h2>
+    </div>
+    <div class="reveal">
+      <p class="s-body" style="color:rgba(247,244,238,.5)">Pas par manque de compétence — par manque d'outil adapté. Les SIRH sont pensés pour les grandes entreprises. Les PME se retrouvent avec des fichiers bricolés et des organigrammes PowerPoint vieux de deux ans.</p>
+    </div>
+  </div>
+  <div class="problems-grid">
+    <div class="problem-card reveal"><div class="problem-num">01</div><div class="problem-bar"></div><div class="problem-title">L'organigramme n'existe que dans les têtes</div><p class="problem-desc">Il est sur un PowerPoint vieux de 18 mois, personne ne sait où il est, et il est déjà faux. Chaque service a sa propre carte mentale de l'organisation.</p></div>
+    <div class="problem-card reveal"><div class="problem-num">02</div><div class="problem-bar" style="background:var(--gold)"></div><div class="problem-title">Les EP traînent et les délais légaux glissent</div><p class="problem-desc">Sans suivi centralisé, les entretiens s'accumulent. Les bilans 6 ans passent inaperçus. L'exposition financière grossit en silence — à 3 000 € par salarié concerné.</p></div>
+    <div class="problem-card reveal"><div class="problem-num">03</div><div class="problem-bar" style="background:var(--sage)"></div><div class="problem-title">Les SIRH sont trop lourds pour une PME</div><p class="problem-desc">Six mois de déploiement, plusieurs dizaines de milliers d'euros, un prestataire à gérer. Pour une PME de 80 salariés, c'est disproportionné.</p></div>
+  </div>
+</section>
+
+<section class="solution-section s-pad" id="solution">
+  <div class="solution-layout">
+    <div>
+      <div class="reveal"><div class="s-label">La solution</div><h2 class="s-title">Deux fichiers.<br><em>Une heure</em><br>pour tout installer.</h2></div>
+      <div>
+        <div class="sol-feature reveal"><span class="sol-num">01</span><div><div class="sol-title">Source unique — tout part du Répertoire</div><p class="sol-desc">Saisir une fois. Le suivi EP, les alertes légales et l'organigramme se mettent à jour automatiquement. Aucune double saisie.</p></div></div>
+        <div class="sol-feature reveal"><span class="sol-num">02</span><div><div class="sol-title">Organigramme visuel en 30 secondes</div><p class="sol-desc">Glisser-déposer le fichier Excel dans l'outil HTML. Vue globale, filtres par service, zoom, panneau de détail. Aucune installation.</p></div></div>
+        <div class="sol-feature reveal"><span class="sol-num">03</span><div><div class="sol-title">Alertes légales EP en temps réel</div><p class="sol-desc">Statuts automatiques, détection des bilans 6 ans manquants, calcul de l'exposition financière cumulée.</p></div></div>
+        <div class="sol-feature reveal"><span class="sol-num">04</span><div><div class="sol-title">100% local — vos données ne bougent pas</div><p class="sol-desc">Aucune donnée ne transite par un serveur. Aucun compte, aucun abonnement annuel.</p></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="xl-shell">
+        <div class="xl-chrome"><div class="xl-tab">📖</div><div class="xl-tab on">👥 Répertoire</div><div class="xl-tab">📊 Suivi EP</div></div>
+        <div class="xl-kpi-row">
+          <div class="xl-kpi-box"><div class="xl-kpi-n" style="color:#1C2331">64</div><div class="xl-kpi-l">Salariés</div></div>
+          <div class="xl-kpi-box"><div class="xl-kpi-n" style="color:#2D6B1A">51</div><div class="xl-kpi-l">À jour</div></div>
+          <div class="xl-kpi-box"><div class="xl-kpi-n" style="color:#B8341B">7</div><div class="xl-kpi-l">En retard</div></div>
+          <div class="xl-kpi-box"><div class="xl-kpi-n" style="color:#A0721A">6</div><div class="xl-kpi-l">Non réalisés</div></div>
+        </div>
+        <div class="xl-head"><div class="xl-hc">Nom</div><div class="xl-hc">Prénom</div><div class="xl-hc">Poste</div><div class="xl-hc">Ancienneté</div><div class="xl-hc">Statut EP</div></div>
+        <div>
+          <div class="xl-r"><div class="xl-c">DUPONT</div><div class="xl-c">Marie</div><div class="xl-c dim">DG</div><div class="xl-c dim">9 ans</div><div class="xl-c"><span class="xl-badge xb-g">✅ À jour</span></div></div>
+          <div class="xl-r"><div class="xl-c">MARTIN</div><div class="xl-c">Thomas</div><div class="xl-c dim">Resp. RH</div><div class="xl-c dim">6 ans</div><div class="xl-c"><span class="xl-badge xb-r">🔴 En retard</span></div></div>
+          <div class="xl-r"><div class="xl-c">LEROY</div><div class="xl-c">Sophie</div><div class="xl-c dim">Chargée RH</div><div class="xl-c dim">3 ans</div><div class="xl-c"><span class="xl-badge xb-g">✅ À jour</span></div></div>
+          <div class="xl-r"><div class="xl-c">ROBERT</div><div class="xl-c">Jean</div><div class="xl-c dim">Resp. Commercial</div><div class="xl-c dim">7 ans</div><div class="xl-c"><span class="xl-badge xb-o">⚠️ Non réalisé</span></div></div>
+          <div class="xl-r"><div class="xl-c">SIMON</div><div class="xl-c">Claire</div><div class="xl-c dim">Comptable</div><div class="xl-c dim">4 ans</div><div class="xl-c"><span class="xl-badge xb-g">✅ À jour</span></div></div>
+          <div class="xl-r"><div class="xl-c">BLANC</div><div class="xl-c">Pierre</div><div class="xl-c dim">Logisticien</div><div class="xl-c dim">8 ans</div><div class="xl-c"><span class="xl-badge xb-r">🔴 En retard</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content-section s-pad" id="contenu">
+  <div class="content-header">
+    <div class="reveal"><div class="s-label">Dans le kit</div><h2 class="s-title">Deux fichiers.<br><em>Tout ce dont<br>vous avez besoin.</em></h2></div>
+    <div class="reveal"><p class="s-body">Pas de sur-fonctionnalité. Chaque élément a été conçu pour être utilisé dès le premier jour par une RRH de PME.</p></div>
+  </div>
+  <div class="kit-items">
+    <div class="kit-item reveal"><div class="kit-item-tag">Fichier 01 · Excel</div><div class="kit-item-name">Kit_RH_Organigramme_EP.xlsx</div><p class="kit-item-desc">Le fichier central. Source de vérité unique pour toute votre organisation RH. Compatible Excel et Google Sheets.</p><div class="kit-pills"><span class="kit-pill">📖 Mode d'emploi</span><span class="kit-pill">👥 Répertoire</span><span class="kit-pill">📊 Suivi EP</span><span class="kit-pill">⚠️ Risques</span><span class="kit-pill">📎 Export Orga</span></div></div>
+    <div class="kit-item reveal"><div class="kit-item-tag">Fichier 02 · HTML</div><div class="kit-item-name">Organigramme_Interactif.html</div><p class="kit-item-desc">L'outil de visualisation. S'ouvre dans n'importe quel navigateur. Glisser-déposer le fichier Excel pour générer l'organigramme instantanément.</p><div class="kit-pills"><span class="kit-pill">Vue globale</span><span class="kit-pill">Filtres service</span><span class="kit-pill">Zoom +/−</span><span class="kit-pill">Panneau équipe</span><span class="kit-pill">Recherche</span></div></div>
+    <div class="kit-item reveal" style="background:var(--ink2)"><div class="kit-item-tag" style="color:var(--gold)">Inclus · Légal</div><div class="kit-item-name" style="color:var(--ivory)">Calcul automatique<br>de l'exposition EP</div><p class="kit-item-desc" style="color:rgba(247,244,238,.42)">Statuts EP en temps réel. Alertes bilan 6 ans. Exposition financière calculée en continu. Rappel des obligations CSE.</p></div>
+    <div class="kit-item reveal"><div class="kit-item-tag">Inclus · Mise à jour</div><div class="kit-item-name">Toujours à jour<br>en 30 secondes</div><p class="kit-item-desc">Modifier le Répertoire → enregistrer → recharger la page HTML. L'organigramme reflète instantanément la réalité.</p></div>
+  </div>
+</section>
+
+<section class="legal-section s-pad" id="legal">
+  <div class="reveal"><div class="s-label" style="color:var(--gold)">Le risque en chiffres</div><h2 class="s-title" style="color:var(--ivory)">Ce que coûte<br><em style="color:var(--gold)">l'absence de suivi.</em></h2></div>
+  <div class="legal-split">
+    <div class="legal-numbers reveal">
+      <div class="legal-num-box" style="border:1px solid rgba(247,244,238,.07)"><div class="legal-num-big" style="color:var(--vermeil)">3 000€</div><div class="legal-num-label">Par salarié</div><p class="legal-num-desc">Abondement CPF obligatoire en l'absence de bilan 6 ans conforme (Art. L.6315-1 du Code du travail).</p></div>
+      <div class="legal-num-box" style="border:1px solid rgba(247,244,238,.07)"><div class="legal-num-big" style="color:var(--gold)">6 ans</div><div class="legal-num-label">Le délai oublié</div><p class="legal-num-desc">Sur 6 ans : 2 EP minimum + 1 action formation, certification ou progression salariale. Le kit calcule ça pour vous.</p></div>
+      <div class="legal-num-box" style="border:1px solid rgba(247,244,238,.07)"><div class="legal-num-big" style="color:rgba(247,244,238,.55)">2 ans</div><div class="legal-num-label">Périodicité EP</div><p class="legal-num-desc">Obligation légale pour tout salarié avec + de 2 ans d'ancienneté. Statut calculé automatiquement dès saisie.</p></div>
+      <div class="legal-num-box" style="border:1px solid rgba(196,151,58,.2);background:rgba(196,151,58,.04)"><div class="legal-num-big" style="color:var(--gold)">97€</div><div class="legal-num-label">Le kit</div><p class="legal-num-desc">Un seul bilan 6 ans évité rembourse le kit 30 fois. L'investissement le plus rentable de votre année RH.</p></div>
+    </div>
+    <div class="reveal">
+      <p class="s-body" style="color:rgba(247,244,238,.55);font-size:18px;line-height:1.85;max-width:none">Pour une PME de 80 salariés dont 30 ont plus de 6 ans d'ancienneté et n'ont pas eu de bilan conforme, l'exposition légale atteint <strong style="color:var(--gold)">90 000 €</strong>.</p>
+      <div class="legal-calc">
+        <div class="legal-calc-label">Calcul type · 80 salariés</div>
+        <div class="legal-calc-math">30 salariés avec + 6 ans d'ancienneté<br>× 3 000 € d'abondement CPF obligatoire<br>si aucun bilan 6 ans réalisé</div>
+        <div class="legal-calc-result">= 90 000 €</div>
+      </div>
+      <p class="s-body" style="color:rgba(247,244,238,.4);margin-top:28px;font-size:15px;max-width:none">Le Kit RH calcule cette exposition en temps réel, ligne par ligne, dès que vous saisissez les dates d'entrée et les dates d'EP dans le Répertoire.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testi-section s-pad">
+  <div class="reveal"><div class="s-label">Ils l'utilisent</div><h2 class="s-title">Ce qu'en disent<br><em>les RRH de terrain.</em></h2></div>
+  <div class="testi-grid">
+    <div class="testi-card reveal"><span class="testi-quote-mark">"</span><p class="testi-text">En vingt minutes, j'avais un organigramme à jour pour la première fois en trois ans. Et le suivi EP m'a alertée sur six salariés que j'avais complètement oubliés dans mon tableau de bord.</p><div class="testi-sep"></div><div class="testi-name">Aurélie M.</div><div class="testi-role">RRH · Distribution · 85 salariés</div></div>
+    <div class="testi-card reveal"><span class="testi-quote-mark">"</span><p class="testi-text">Je l'ai intégré dans mon kit de consultant. Je le déploie chez chaque nouveau client en première semaine. L'effet est immédiat — et ça crédibilise la mission dès le départ.</p><div class="testi-sep"></div><div class="testi-name">Thomas R.</div><div class="testi-role">Consultant RH indépendant</div></div>
+    <div class="testi-card reveal"><span class="testi-quote-mark">"</span><p class="testi-text">Exactement ce dont une PME a besoin. Pas de sur-fonctionnalité, pas d'abonnement, pas de projet de déploiement. Deux fichiers, une heure, et c'est opérationnel.</p><div class="testi-sep"></div><div class="testi-name">Sandra K.</div><div class="testi-role">DRH · Industrie · 140 salariés</div></div>
+  </div>
+</section>
+
+<section class="pricing-section s-pad" id="pricing">
+  <div class="pricing-layout">
+    <div>
+      <div class="reveal"><div class="s-label">Tarif</div><h2 class="pricing-left-title">Un paiement unique.<br><em>Accès à vie.</em></h2><p class="pricing-left-body">Pas d'abonnement. Pas de licence annuelle. Vous achetez le kit une fois — il est à vous pour toujours, avec toutes les mises à jour incluses.</p></div>
+      <ul class="included-list reveal">
+        <li class="included-item"><span class="included-check">✓</span><span><strong>Kit_RH_Organigramme_EP.xlsx</strong> — 5 onglets, formules automatiques, validations, alertes légales intégrées</span></li>
+        <li class="included-item"><span class="included-check">✓</span><span><strong>Organigramme_Interactif.html</strong> — visualisation en 30 secondes, filtres, zoom, panneau équipe, 100% local</span></li>
+        <li class="included-item"><span class="included-check">✓</span><span>Calcul automatique de l'exposition EP (3 000 €/salarié) avec plan d'action intégré</span></li>
+        <li class="included-item"><span class="included-check">✓</span><span>Mises à jour incluses — évolutions légales et fonctionnelles sans surcoût</span></li>
+        <li class="included-item"><span class="included-check">✓</span><span>Licence <strong>multi-entreprises</strong> — utilisable pour tous vos clients (consultants et cabinets)</span></li>
+        <li class="included-item"><span class="included-check">✓</span><span>Compatible Excel, Google Sheets et tout navigateur web moderne</span></li>
+      </ul>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="pricing-card-top">
+        <div class="pricing-tag">Kit RH Complet</div>
+        <div class="pricing-price-line"><span class="pricing-currency">€</span><span>97</span><span class="pricing-period">HT</span></div>
+        <p class="pricing-sub">Paiement unique · Livré instantanément par e-mail</p>
+      </div>
+      <div class="pricing-card-body">
+        <div class="pricing-feature"><span class="pricing-check">✓</span><span class="pricing-feature-text"><strong>2 fichiers</strong> prêts à l'emploi (Excel + HTML)</span></div>
+        <div class="pricing-feature"><span class="pricing-check">✓</span><span class="pricing-feature-text">Alertes légales <strong>EP automatiques</strong></span></div>
+        <div class="pricing-feature"><span class="pricing-check">✓</span><span class="pricing-feature-text">Organigramme visuel <strong>en 30 secondes</strong></span></div>
+        <div class="pricing-feature"><span class="pricing-check">✓</span><span class="pricing-feature-text">Données <strong>100% locales</strong> — zéro cloud</span></div>
+        <div class="pricing-feature"><span class="pricing-check">✓</span><span class="pricing-feature-text"><strong>Licence multi-entreprises</strong> incluse</span></div>
+        <div class="pricing-feature"><span class="pricing-check">✓</span><span class="pricing-feature-text">Mises à jour <strong>à vie incluses</strong></span></div>
+      </div>
+      <div class="pricing-card-cta">
+        <a href="#" class="btn-cta"><span>Obtenir le kit maintenant</span><span class="btn-cta-arrow">→</span></a>
+        <p class="pricing-guarantee">Satisfait ou remboursé 14 jours · Paiement sécurisé</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section s-pad" id="faq">
+  <div class="reveal"><div class="s-label">Questions fréquentes</div><h2 class="s-title">Tout ce que vous<br><em>voulez savoir.</em></h2></div>
+  <div class="faq-cols">
+    <div class="faq-sidebar reveal"><p class="faq-sidebar-text">Une question non listée ? Écrivez-nous directement — nous répondons sous 24h.</p></div>
+    <div>
+      <div class="faq-item reveal"><div class="faq-q">Faut-il installer quelque chose ?<span class="faq-arrow">+</span></div><p class="faq-a">Non. Le fichier Excel s'ouvre dans Excel ou Google Sheets. L'outil d'organigramme est un fichier HTML qui s'ouvre dans n'importe quel navigateur. Aucun logiciel supplémentaire, aucun compte, aucune configuration.</p></div>
+      <div class="faq-item reveal"><div class="faq-q">Mes données RH sont-elles en sécurité ?<span class="faq-arrow">+</span></div><p class="faq-a">Entièrement. Toutes les données restent sur votre ordinateur. L'outil HTML fonctionne en local — aucune information ne transite par un serveur externe. Conçu précisément pour les données RH confidentielles.</p></div>
+      <div class="faq-item reveal"><div class="faq-q">Pour combien de salariés est-il adapté ?<span class="faq-arrow">+</span></div><p class="faq-a">Le kit est conçu pour les entreprises de 15 à 250 salariés. En dessous, il est peut-être surdimensionné. Au-delà de 250, le fichier reste fonctionnel mais un SIRH dédié devient plus approprié.</p></div>
+      <div class="faq-item reveal"><div class="faq-q">Puis-je l'utiliser pour plusieurs clients ?<span class="faq-arrow">+</span></div><p class="faq-a">Oui. La licence inclut un usage multi-entreprises. Consultants RH et cabinets peuvent déployer le kit chez tous leurs clients sans acquérir de licence supplémentaire.</p></div>
+      <div class="faq-item reveal"><div class="faq-q">Combien de temps pour prendre en main le kit ?<span class="faq-arrow">+</span></div><p class="faq-a">Comptez 30 minutes pour saisir votre répertoire et générer votre premier organigramme. Le Mode d'emploi intégré au fichier Excel guide chaque étape avec des exemples concrets.</p></div>
+      <div class="faq-item reveal"><div class="faq-q">Les mises à jour sont-elles incluses ?<span class="faq-arrow">+</span></div><p class="faq-a">Oui. Les évolutions légales (obligations EP, montants des sanctions) et les améliorations fonctionnelles sont intégrées dans les nouvelles versions. En tant qu'acheteur, vous recevez toutes les mises à jour sans frais supplémentaires.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-section s-pad reveal">
+  <div class="final-label">Prêt à démarrer</div>
+  <h2 class="final-title">Votre organisation<br>sous contrôle en une heure.</h2>
+  <p class="final-sub">Un paiement unique. Deux outils. Toute votre RH structurée.</p>
+  <a href="#pricing" class="btn-final">Obtenir le Kit RH — 97 € HT <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</section>
+
+<footer>
+  <div class="footer-logo">Kit RH</div>
+  <div class="footer-copy">© 2025 · Kit RH Organigramme &amp; EP · Tous droits réservés</div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const siblings=[...e.target.parentElement.children].filter(c=>c.classList.contains('reveal'));
+      const idx=siblings.indexOf(e.target);
+      e.target.style.transitionDelay=`${idx*.1}s`;
+      e.target.classList.add('up');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.07,rootMargin:'0px 0px -32px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.closest('.faq-item');
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
